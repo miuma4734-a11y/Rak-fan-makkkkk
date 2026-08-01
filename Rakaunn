@@ -1,0 +1,399 @@
+-- ============================================
+-- 💖 รักเอย Hub | Infinite Yield Full Mega-Commands Edition
+-- รวมฟังก์ชันทุกตัวแบบจัดเต็ม ครบทุกระบบ 100%
+-- ============================================
+
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+local Workspace = game:GetService("Workspace")
+local UserInputService = game:GetService("UserInputService")
+local Lighting = game:GetService("Lighting")
+local TeleportService = game:GetService("TeleportService")
+local LocalPlayer = Players.LocalPlayer
+
+if CoreGui:FindFirstChild("RakEoyHub_MegaCommands") then
+    CoreGui.RakEoyHub_MegaCommands:Destroy()
+end
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "RakEoyHub_MegaCommands"
+ScreenGui.ResetOnSpawn = false
+ScreenGui.Parent = CoreGui
+
+-- ============================================
+-- ⏱️ หน้าต่างโหลดเดอร์ (หมูน่ารัก 6.7 วินาที)
+-- ============================================
+local SplashFrame = Instance.new("Frame")
+SplashFrame.Size = UDim2.new(0, 320, 0, 220)
+SplashFrame.Position = UDim2.new(0.5, -160, 0.5, -110)
+SplashFrame.BackgroundColor3 = Color3.fromRGB(255, 240, 245)
+SplashFrame.BorderSizePixel = 0
+SplashFrame.Parent = ScreenGui
+
+local SplashCorner = Instance.new("UICorner")
+SplashCorner.CornerRadius = UDim.new(0, 16)
+SplashCorner.Parent = SplashFrame
+
+local PigImage = Instance.new("ImageLabel")
+PigImage.Size = UDim2.new(0, 75, 0, 75)
+PigImage.Position = UDim2.new(0.5, -37, 0.1, 0)
+PigImage.BackgroundTransparency = 1
+PigImage.Image = "rbxassetid://6071575925"
+PigImage.Parent = SplashFrame
+
+local SplashTitle = Instance.new("TextLabel")
+SplashTitle.Size = UDim2.new(1, 0, 0, 35)
+SplashTitle.Position = UDim2.new(0, 0, 0.48, 0)
+SplashTitle.BackgroundTransparency = 1
+SplashTitle.Text = "💖 รักเอย Hub 🐷"
+SplashTitle.TextColor3 = Color3.fromRGB(210, 100, 120)
+SplashTitle.TextSize = 22
+SplashTitle.Font = Enum.Font.FredokaOne
+SplashTitle.Parent = SplashFrame
+
+local SplashText = Instance.new("TextLabel")
+SplashText.Size = UDim2.new(1, 0, 0, 30)
+SplashText.Position = UDim2.new(0, 0, 0.68, 0)
+SplashText.BackgroundTransparency = 1
+SplashText.Text = "กำลังโหลดฟังก์ชันทั้งหมดแบบจัดเต็ม... 6.7 วิ"
+SplashText.TextColor3 = Color3.fromRGB(230, 130, 150)
+SplashText.TextSize = 14
+SplashText.Font = Enum.Font.FredokaOne
+SplashText.Parent = SplashFrame
+
+-- ============================================
+-- 💖 หน้าต่างหลัก (Main GUI Structure)
+-- ============================================
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Size = UDim2.new(0, 650, 0, 420)
+MainFrame.Position = UDim2.new(0.5, -325, 0.5, -210)
+MainFrame.BackgroundColor3 = Color3.fromRGB(255, 245, 247)
+MainFrame.ClipsDescendants = true
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Visible = false
+MainFrame.Parent = ScreenGui
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 12)
+MainCorner.Parent = MainFrame
+
+-- Header Bar
+local Header = Instance.new("Frame")
+Header.Size = UDim2.new(1, 0, 0, 40)
+Header.BackgroundColor3 = Color3.fromRGB(255, 218, 225)
+Header.Parent = MainFrame
+
+local HeaderCorner = Instance.new("UICorner")
+HeaderCorner.CornerRadius = UDim.new(0, 12)
+HeaderCorner.Parent = Header
+
+local TitleLabel = Instance.new("TextLabel")
+TitleLabel.Size = UDim2.new(1, -60, 1, 0)
+TitleLabel.Position = UDim2.new(0, 15, 0, 0)
+TitleLabel.BackgroundTransparency = 1
+TitleLabel.Text = "💖 รักเอย Hub | All-In-One Mega Panel 🐷"
+TitleLabel.TextColor3 = Color3.fromRGB(210, 100, 120)
+TitleLabel.TextSize = 15
+TitleLabel.Font = Enum.Font.FredokaOne
+TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
+TitleLabel.Parent = Header
+
+-- Close Button
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Size = UDim2.new(0, 30, 0, 30)
+CloseBtn.Position = UDim2.new(1, -35, 0, 5)
+CloseBtn.BackgroundColor3 = Color3.fromRGB(255, 150, 170)
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 14
+CloseBtn.Font = Enum.Font.FredokaOne
+CloseBtn.Parent = Header
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+CloseBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = false
+end)
+
+-- Sidebar Tabs
+local Sidebar = Instance.new("ScrollingFrame")
+Sidebar.Size = UDim2.new(0, 155, 1, -50)
+Sidebar.Position = UDim2.new(0, 6, 0, 44)
+Sidebar.BackgroundColor3 = Color3.fromRGB(255, 230, 235)
+Sidebar.ScrollBarThickness = 2
+Sidebar.Parent = MainFrame
+
+local SideCorner = Instance.new("UICorner")
+SideCorner.CornerRadius = UDim.new(0, 8)
+SideCorner.Parent = Sidebar
+
+local SideList = Instance.new("UIListLayout")
+SideList.SortOrder = Enum.SortOrder.LayoutOrder
+SideList.Padding = UDim.new(0, 4)
+SideList.Parent = Sidebar
+
+-- Content Area
+local ContentArea = Instance.new("Frame")
+ContentArea.Size = UDim2.new(1, -170, 1, -50)
+ContentArea.Position = UDim2.new(0, 165, 0, 44)
+ContentArea.BackgroundTransparency = 1
+ContentArea.Parent = MainFrame
+
+local Pages = {}
+
+local function createPage(name)
+    local Page = Instance.new("ScrollingFrame")
+    Page.Size = UDim2.new(1, 0, 1, 0)
+    Page.BackgroundTransparency = 1
+    Page.ScrollBarThickness = 4
+    Page.ScrollBarImageColor3 = Color3.fromRGB(255, 180, 195)
+    Page.Visible = false
+    Page.Parent = ContentArea
+    
+    local Layout = Instance.new("UIGridLayout")
+    Layout.CellSize = UDim2.new(0.48, 0, 0, 34)
+    Layout.CellPadding = UDim2.new(0, 6, 0, 6)
+    Layout.Parent = Page
+    
+    Pages[name] = Page
+    return Page
+end
+
+local function createTabBtn(text, targetPage)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -6, 0, 32)
+    Btn.BackgroundColor3 = Color3.fromRGB(255, 192, 203)
+    Btn.Text = text
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.TextSize = 11
+    Btn.Font = Enum.Font.FredokaOne
+    Btn.Parent = Sidebar
+    
+    local BtnCorner = Instance.new("UICorner")
+    BtnCorner.CornerRadius = UDim.new(0, 6)
+    BtnCorner.Parent = Btn
+    
+    Btn.MouseButton1Click:Connect(function()
+        for _, page in pairs(Pages) do page.Visible = false end
+        Pages[targetPage].Visible = true
+    end)
+end
+
+local function createCmdBtn(page, text, callback)
+    local Btn = Instance.new("TextButton")
+    Btn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.Text = text
+    Btn.TextColor3 = Color3.fromRGB(210, 100, 120)
+    Btn.TextSize = 11
+    Btn.Font = Enum.Font.SourceSansBold
+    Btn.Parent = page
+    
+    local Corner = Instance.new("UICorner")
+    Corner.CornerRadius = UDim.new(0, 6)
+    Corner.Parent = Btn
+    
+    Btn.MouseButton1Click:Connect(function() pcall(callback) end)
+end
+
+-- ============================================
+-- 📑 สร้างหมวดหมู่เมนูทั้งหมด (Tabs)
+-- ============================================
+local TabMain = createPage("Main")
+local TabPlayer = createPage("Player")
+local TabVisual = createPage("Visual")
+local TabTeleport = createPage("Teleport")
+local TabCombat = createPage("Combat")
+local TabTools = createPage("Tools")
+local TabFun = createPage("Fun")
+local TabSettings = createPage("Settings")
+TabMain.Visible = true
+
+createTabBtn("🏠 หน้าหลัก (Main)", "Main")
+createTabBtn("🏃 ตัวละคร (Player)", "Player")
+createTabBtn("🎥 มุมมอง (Visual)", "Visual")
+createTabBtn("📍 วาร์ป (Teleport)", "Teleport")
+createTabBtn("🎯 ต่อสู้ (Combat)", "Combat")
+createTabBtn("🎒 เครื่องมือ (Tools)", "Tools")
+createTabBtn("🎉 ลูกเล่น (Fun)", "Fun")
+createTabBtn("⚙️ ตั้งค่า (Settings)", "Settings")
+
+-- ============================================
+-- ⚙️ รวมฟังก์ชันคำสั่งทั้งหมดแบบละเอียดทุกตัว
+-- ============================================
+
+-- 1. Main Tab
+createCmdBtn(TabMain, "🖥️ เปิดคอนโซล Roblox", function() game:GetService("StarterGui"):SetCore("DevConsoleVisible", true) end)
+createCmdBtn(TabMain, "🔍 เปิด DEX Explorer", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/infyiff/backup/main/dex.lua"))() end)
+createCmdBtn(TabMain, "🛰️ เปิด SimpleSpy", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/ex-spy/SimpleSpy/main/SimpleSpySource.lua"))() end)
+createCmdBtn(TabMain, "📜 เปิด Infinite Yield ต้นฉบับ", function() loadstring(game:HttpGet("https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source"))() end)
+createCmdBtn(TabMain, "🔄 รีเซ็ตตัวละคร (Reset)", function() LocalPlayer.Character.Humanoid.Health = 0 end)
+createCmdBtn(TabMain, "🔁 Rejoin เซิร์ฟเวอร์", function() TeleportService:Teleport(game.PlaceId, LocalPlayer) end)
+createCmdBtn(TabMain, "🚪 ออกจากเกมทันที", function() game:Shutdown() end)
+
+-- 2. Player Tab
+createCmdBtn(TabPlayer, "⚡ WalkSpeed 50", function() LocalPlayer.Character.Humanoid.WalkSpeed = 50 end)
+createCmdBtn(TabPlayer, "⚡ WalkSpeed 100", function() LocalPlayer.Character.Humanoid.WalkSpeed = 100 end)
+createCmdBtn(TabPlayer, "⚡ WalkSpeed 300", function() LocalPlayer.Character.Humanoid.WalkSpeed = 300 end)
+createCmdBtn(TabPlayer, "⚡ WalkSpeed ค่าเดิม (16)", function() LocalPlayer.Character.Humanoid.WalkSpeed = 16 end)
+createCmdBtn(TabPlayer, "🦘 JumpPower 100", function() LocalPlayer.Character.Humanoid.UseJumpPower = true LocalPlayer.Character.Humanoid.JumpPower = 100 end)
+createCmdBtn(TabPlayer, "🦘 JumpPower 250", function() LocalPlayer.Character.Humanoid.UseJumpPower = true LocalPlayer.Character.Humanoid.JumpPower = 250 end)
+createCmdBtn(TabPlayer, "🦘 JumpPower ค่าเดิม (50)", function() LocalPlayer.Character.Humanoid.UseJumpPower = true LocalPlayer.Character.Humanoid.JumpPower = 50 end)
+createCmdBtn(TabPlayer, "🚶‍♂️ เดินทะลุกำแพง (Noclip)", function()
+    _G.Noclip = not _G.Noclip
+    RunService.Stepped:Connect(function()
+        if _G.Noclip and LocalPlayer.Character then
+            for _, v in pairs(LocalPlayer.Character:GetDescendants()) do if v:IsA("BasePart") then v.CanCollide = false end end
+        end
+    end)
+end)
+createCmdBtn(TabPlayer, "🕊️ บินอิสระ (Fly)", function()
+    _G.Flying = not _G.Flying
+    local hrp = LocalPlayer.Character.HumanoidRootPart
+    if _G.Flying then
+        local bv = Instance.new("BodyVelocity", hrp) bv.Name = "FlyBV" bv.MaxForce = Vector3.new(1e9, 1e9, 1e9)
+        RunService.RenderStepped:Connect(function()
+            if _G.Flying then bv.Velocity = Workspace.CurrentCamera.CFrame.LookVector * 70 else bv:Destroy() end
+        end)
+    end
+end)
+createCmdBtn(TabPlayer, "🧗 ปีนป่ายไม่จำกัด (Inf Jump)", function()
+    UserInputService.JumpRequest:Connect(function()
+        LocalPlayer.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+    end)
+end)
+createCmdBtn(TabPlayer, "🧊 แช่แข็งตัวละคร (Freeze)", function() LocalPlayer.Character.HumanoidRootPart.Anchored = true end)
+createCmdBtn(TabPlayer, "🔥 ยกเลิกแช่แข็ง (Unfreeze)", function() LocalPlayer.Character.HumanoidRootPart.Anchored = false end)
+
+-- 3. Visual Tab
+createCmdBtn(TabVisual, "📐 FOV กว้างพิเศษ (120)", function() Workspace.CurrentCamera.FieldOfView = 120 end)
+createCmdBtn(TabVisual, "📐 FOV ค่าปกติ (70)", function() Workspace.CurrentCamera.FieldOfView = 70 end)
+createCmdBtn(TabVisual, "🔍 ซูมไกลไร้ขีดจำกัด", function() LocalPlayer.CameraMaxZoomDistance = 100000 end)
+createCmdBtn(TabVisual, "💡 เปิดไฟสว่าง (Fullbright)", function() Lighting.Brightness = 2 Lighting.ClockTime = 14 Lighting.GlobalShadows = false end)
+createCmdBtn(TabVisual, "👻 ตัวล่องหน (Invisibility)", function()
+    for _, part in pairs(LocalPlayer.Character:GetDescendants()) do if part:IsA("BasePart") or part:IsA("Decal") then part.Transparency = 1 end end
+end)
+createCmdBtn(TabVisual, "👤 ยกเลิกล่องหน (Visible)", function()
+    for _, part in pairs(LocalPlayer.Character:GetDescendants()) do if part:IsA("BasePart") and part.Name ~= "HumanoidRootPart" then part.Transparency = 0 end end
+end)
+createCmdBtn(TabVisual, "👁️ ESP มองทะลุผู้เล่น", function()
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and not p.Character:FindFirstChild("Highlight") then
+            local h = Instance.new("Highlight") h.FillColor = Color3.fromRGB(255, 105, 180) h.Parent = p.Character
+        end
+    end
+end)
+
+-- 4. Teleport Tab
+createCmdBtn(TabTeleport, "🌌 TP ไปหาคนใกล้สุด", function()
+    local closest, dist = nil, math.huge
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            local d = (LocalPlayer.Character.HumanoidRootPart.Position - p.Character.HumanoidRootPart.Position).Magnitude
+            if d < dist then dist = d closest = p end
+        end
+    end
+    if closest then LocalPlayer.Character.HumanoidRootPart.CFrame = closest.Character.HumanoidRootPart.CFrame end
+end)
+createCmdBtn(TabTeleport, "📍 บันทึกพิกัดปัจจุบัน", function() _G.SavedPos = LocalPlayer.Character.HumanoidRootPart.CFrame end)
+createCmdBtn(TabTeleport, "🔙 วาร์ปกลับจุดบันทึก", function() if _G.SavedPos then LocalPlayer.Character.HumanoidRootPart.CFrame = _G.SavedPos end end)
+createCmdBtn(TabTeleport, "🧲 ดึงผู้เล่นทุกคนมาหา", function()
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            p.Character.HumanoidRootPart.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+        end
+    end
+end)
+
+-- 5. Combat Tab
+createCmdBtn(TabCombat, "🎯 Aimbot ล็อคเป้า", function()
+    _G.Aim = not _G.Aim
+    RunService.RenderStepped:Connect(function()
+        if _G.Aim then
+            local closest, dist = nil, math.huge
+            for _, p in pairs(Players:GetPlayers()) do
+                if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+                    local d = (LocalPlayer.Character.HumanoidRootPart.Position - p.Character.HumanoidRootPart.Position).Magnitude
+                    if d < dist then dist = d closest = p end
+                end
+            end
+            if closest then Workspace.CurrentCamera.CFrame = CFrame.new(Workspace.CurrentCamera.CFrame.Position, closest.Character.HumanoidRootPart.Position) end
+        end
+    end)
+end)
+createCmdBtn(TabCombat, "🛡️ ออมตะชั่วคราว (Godmode)", function() if LocalPlayer.Character:FindFirstChild("Humanoid") then LocalPlayer.Character.Humanoid.MaxHealth = math.huge LocalPlayer.Character.Humanoid.Health = math.huge end end)
+createCmdBtn(TabCombat, "💥 ขยาย Hitbox ศัตรู", function()
+    for _, p in pairs(Players:GetPlayers()) do
+        if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+            p.Character.HumanoidRootPart.Size = Vector3.new(5, 5, 5)
+            p.Character.HumanoidRootPart.Transparency = 0.7
+        end
+    end
+end)
+
+-- 6. Tools Tab
+createCmdBtn(TabTools, "🎒 ดึงไอเทมทั้งหมดในแมพ", function()
+    for _, v in pairs(Workspace:GetDescendants()) do if v:IsA("Tool") then v.Parent = LocalPlayer.Backpack end end
+end)
+createCmdBtn(TabTools, "🤲 ถือของทั้งหมดในกระเป๋า", function()
+    for _, t in pairs(LocalPlayer.Backpack:GetChildren()) do if t:IsA("Tool") then t.Parent = LocalPlayer.Character end end
+end)
+createCmdBtn(TabTools, "🗑️ ล้างไอเทมในกระเป๋า", function() LocalPlayer.Backpack:ClearAllChildren() end)
+createCmdBtn(TabTools, "🔨 เสก Hammer Tool", function() Instance.new("Hammer", LocalPlayer.Backpack) end)
+
+-- 7. Fun Tab
+createCmdBtn(TabFun, "💃 เต้นอัตโนมัติ (Emote)", function() LocalPlayer.Character.Humanoid:LoadAnimation(Instance.new("Animation")):Play() end)
+createCmdBtn(TabFun, "🌀 หมุนตัวติ้วๆ (Spinbot)", function()
+    _G.Spin = not _G.Spin
+    RunService.RenderStepped:Connect(function()
+        if _G.Spin and LocalPlayer.Character then LocalPlayer.Character.HumanoidRootPart.CFrame = LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.Angles(0, math.rad(25), 0) end
+    end)
+end)
+createCmdBtn(TabFun, "🐶 แปลงร่างเป็นหมาป่า (Dog Morph)", function()
+    if LocalPlayer.Character:FindFirstChild("Head") then LocalPlayer.Character.Head.MeshId = "rbxassetid://63276780" end
+end)
+
+-- 8. Settings Tab
+createCmdBtn(TabSettings, "📋 คัดลอก Job ID เซิร์ฟเวอร์", function() setclipboard(tostring(game.JobId)) end)
+createCmdBtn(TabSettings, "🔔 แจ้งเตือน Job ID บนจอ", function() game:GetService("StarterGui"):SetCore("SendNotification", {Title="Job ID", Text=game.JobId}) end)
+createCmdBtn(TabSettings, "🆔 คัดลอก Creator ID", function() setclipboard(tostring(game.CreatorId)) end)
+createCmdBtn(TabSettings, "🧹 ทำลาย UI ทั้งหมด (Destroy)", function() ScreenGui:Destroy() end)
+
+-- ============================================
+-- 🐷 ปุ่มสลับเปิด/ปิด UI (Toggle Pig Button)
+-- ============================================
+local ToggleBtn = Instance.new("TextButton")
+ToggleBtn.Name = "TogglePigBtn"
+ToggleBtn.Size = UDim2.new(0, 48, 0, 48)
+ToggleBtn.Position = UDim2.new(0, 15, 0.4, 0)
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(255, 182, 193)
+ToggleBtn.Text = "🐷"
+ToggleBtn.TextSize = 22
+ToggleBtn.Active = true
+ToggleBtn.Draggable = true
+ToggleBtn.Parent = ScreenGui
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(1, 0)
+ToggleCorner.Parent = ToggleBtn
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    MainFrame.Visible = not MainFrame.Visible
+end)
+
+-- ============================================
+-- 🚀 แสดงหน้าต่างหลักหลังนับถอยหลังจบ 6.7 วินาที
+-- ============================================
+task.delay(6.7, function()
+    local fade = TweenService:Create(SplashFrame, TweenInfo.new(0.5), {BackgroundTransparency = 1})
+    fade:Play()
+    fade.Completed:Connect(function()
+        SplashFrame:Destroy()
+        MainFrame.Visible = true
+    end)
+end)
